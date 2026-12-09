@@ -66,7 +66,11 @@ function BookingForm(props) {
   }
 
   return (
-    <form className="booking-form" onSubmit={handleSubmit}>
+    <form
+      className="booking-form"
+      onSubmit={handleSubmit}
+      aria-label="Table reservation"
+    >
       <div className="form-group">
         <label htmlFor="res-date">Choose date</label>
 
@@ -169,6 +173,7 @@ function BookingForm(props) {
           type="submit"
           className="primary-button"
           disabled={!isFormValid}
+          aria-label="Make your reservation"
         >
           Make your reservation
         </button>
