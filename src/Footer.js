@@ -1,9 +1,7 @@
-import logo from "./assets/logo.jpg";
-
 function Footer() {
   return (
     <footer>
-      <img src={logo} alt="Little Lemon Restaurant" />
+      <img src="/assets/logo.jpg" alt="Little Lemon Restaurant" />
 
       <nav aria-label="Footer navigation">
         <h2>Navigation</h2>
