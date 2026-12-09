@@ -465,6 +465,47 @@ footer img {
 .booking-form button:hover {
   background-color: #d4b211;
 }
+#confirmation {
+  background-color: var(--highlight-light);
+  padding: 64px 0;
+}
+
+.confirmation-card {
+  background-color: #ffffff;
+  max-width: 600px;
+  margin: 0 auto;
+  padding: 48px 32px;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.confirmation-card h1 {
+  color: var(--primary-green);
+  font-size: 56px;
+  margin-bottom: 24px;
+}
+
+.confirmation-card p {
+  font-size: 18px;
+  line-height: 1.5;
+}
+
+.confirmation-card .primary-button {
+  margin-top: 24px;
+}
+.confirmation-icon {
+  width: 80px;
+  height: 80px;
+  background-color: var(--primary-green);
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 24px;
+}
 @media (max-width: 768px) {
   header {
     flex-direction: column;
@@ -608,5 +649,20 @@ footer img {
   .booking-form {
     gap: 20px;
     margin-top: 24px;
+  }
+  #confirmation {
+    padding: 32px 0;
+  }
+
+  .confirmation-card {
+    padding: 32px 24px;
+  }
+
+  .confirmation-card h1 {
+    font-size: 40px;
+  }
+
+  .confirmation-card p {
+    font-size: 16px;
   }
 }

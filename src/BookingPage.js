@@ -13,9 +13,11 @@ function BookingPage(props) {
       <div className="container booking-content">
         <div className="booking-card">
           <h2>Reservation details</h2>
+
           <BookingForm
             availableTimes={props.availableTimes}
             dispatch={props.dispatch}
+            submitForm={props.submitForm}
           />
         </div>
       </div>

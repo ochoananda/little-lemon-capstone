@@ -1,9 +1,11 @@
 import { useState, useEffect } from "react";
+
 function BookingForm(props) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("17:00");
   const [guests, setGuests] = useState("1");
   const [occasion, setOccasion] = useState("Birthday");
+
   useEffect(() => {
     if (!props.availableTimes.includes(time)) {
       setTime(props.availableTimes[0] || "");
@@ -19,8 +21,10 @@ function BookingForm(props) {
       guests: guests,
       occasion: occasion,
     };
-    console.log(reservation);
+
+    props.submitForm(reservation);
   }
+
   return (
     <form className="booking-form" onSubmit={handleSubmit}>
       <div className="form-group">
@@ -35,6 +39,7 @@ function BookingForm(props) {
           }}
         />
       </div>
+
       <div className="form-group">
         <label htmlFor="res-time">Choose time</label>
         <select
@@ -49,6 +54,7 @@ function BookingForm(props) {
           ))}
         </select>
       </div>
+
       <div className="form-group">
         <label htmlFor="guests">Number of Guests</label>
         <input
@@ -60,6 +66,7 @@ function BookingForm(props) {
           onChange={(e) => setGuests(e.target.value)}
         />
       </div>
+
       <div className="form-group">
         <label htmlFor="occasion">Occasion</label>
         <select
@@ -72,6 +79,7 @@ function BookingForm(props) {
           <option value="Engagement">Engagement</option>
         </select>
       </div>
+
       <div className="form-group">
         <button type="submit" className="primary-button">
           Make your reservation
