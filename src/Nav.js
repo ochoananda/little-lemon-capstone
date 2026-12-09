@@ -1,24 +1,25 @@
+import { Link } from "react-router-dom";
 function Nav() {
   return (
     <nav aria-label="Main navigation">
       <ul>
         <li>
-          <a href="/">Home</a>
+          <Link to="/">Home</Link>
         </li>
         <li>
-          <a href="#about">About</a>
+          <a href="/#about">About</a>
         </li>
         <li>
-          <a href="#menu">Menu</a>
+          <a href="/#menu">Menu</a>
         </li>
         <li>
-          <a href="/reservations">Reservations</a>
+          <Link to="/reservations">Reservations</Link>
         </li>
         <li>
-          <a href="/order">Order Online</a>
+          <Link to="/order">Order Online</Link>
         </li>
         <li>
-          <a href="/login">Login</a>
+          <Link to="/login">Login</Link>
         </li>
       </ul>
     </nav>

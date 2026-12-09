@@ -1,11 +1,11 @@
 import Nav from "./Nav";
-
+import { Link } from "react-router-dom";
 function Header() {
   return (
     <header>
-      <a href="/" aria-label="Little Lemon homepage">
+      <Link to="/" aria-label="Little Lemon homepage">
         <img src="/assets/logo.jpg" alt="Little Lemon restaurant" />
-      </a>
+      </Link>
       <Nav />
     </header>
   );
