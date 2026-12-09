@@ -2,14 +2,21 @@ function Main() {
   return (
     <main>
       <section id="hero">
-        <div className="container">
-          <h1>Little Lemon</h1>
-          <h2>Chicago</h2>
-          <p>
-            We are a family-owned Mediterranean restaurant, focused on
-            traditional recipies served with a modern twist.
-          </p>
-          <a href="/reservations">Reserve a table</a>
+        <div className="container hero-layout">
+          <div className="hero-content">
+            <h1>Little Lemon</h1>
+            <h2>Chicago</h2>
+            <p>
+              We are a family-owned Mediterranean restaurant, focused on
+              traditional recipies served with a modern twist.
+            </p>
+            <a href="/reservations">Reserve a table</a>
+          </div>
+          <img
+            src="/assets/social-preview.jpg"
+            alt="Bruschetta served on a plate"
+            className="hero-image"
+          />
         </div>
       </section>
 
