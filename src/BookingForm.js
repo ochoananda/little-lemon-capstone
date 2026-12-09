@@ -1,9 +1,14 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 function BookingForm(props) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("17:00");
   const [guests, setGuests] = useState("1");
   const [occasion, setOccasion] = useState("Birthday");
+  useEffect(() => {
+    if (!props.availableTimes.includes(time)) {
+      setTime(props.availableTimes[0] || "");
+    }
+  }, [props.availableTimes, time]);
 
   function handleSubmit(e) {
     e.preventDefault();
