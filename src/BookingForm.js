@@ -1,17 +1,10 @@
 import { useState } from "react";
-function BookingForm() {
+function BookingForm(props) {
   const [date, setDate] = useState("");
   const [time, setTime] = useState("17:00");
   const [guests, setGuests] = useState("1");
   const [occasion, setOccasion] = useState("Birthday");
-  const [availableTimes, setAvailableTimes] = useState([
-    "17:00",
-    "18:00",
-    "19:00",
-    "20:00",
-    "21:00",
-    "22:00",
-  ]);
+
   function handleSubmit(e) {
     e.preventDefault();
 
@@ -31,7 +24,10 @@ function BookingForm() {
           type="date"
           id="res-date"
           value={date}
-          onChange={(e) => setDate(e.target.value)}
+          onChange={(e) => {
+            setDate(e.target.value);
+            props.dispatch(e.target.value);
+          }}
         />
       </div>
       <div className="form-group">
@@ -41,7 +37,7 @@ function BookingForm() {
           value={time}
           onChange={(e) => setTime(e.target.value)}
         >
-          {availableTimes.map((availableTime) => (
+          {props.availableTimes.map((availableTime) => (
             <option key={availableTime} value={availableTime}>
               {availableTime}
             </option>

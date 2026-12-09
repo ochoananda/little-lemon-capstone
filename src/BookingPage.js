@@ -1,6 +1,6 @@
 import BookingForm from "./BookingForm";
 
-function BookingPage() {
+function BookingPage(props) {
   return (
     <section id="booking">
       <div className="booking-banner">
@@ -13,7 +13,10 @@ function BookingPage() {
       <div className="container booking-content">
         <div className="booking-card">
           <h2>Reservation details</h2>
-          <BookingForm />
+          <BookingForm
+            availableTimes={props.availableTimes}
+            dispatch={props.dispatch}
+          />
         </div>
       </div>
     </section>
