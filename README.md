@@ -1,70 +1,199 @@
-# Getting Started with Create React App
+# Little Lemon Restaurant
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+Meta Front-End Developer Professional Certificate — Capstone Project
 
-## Available Scripts
+## Project Overview
 
-In the project directory, you can run:
+Little Lemon is a responsive restaurant web application built with React. The application provides a Mediterranean restaurant experience and allows customers to reserve a table through an interactive, validated, two-step booking process.
 
-### `npm start`
+## Features
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+- Responsive desktop and mobile layouts
+- Restaurant homepage with menu specials and testimonials
+- Two-step table reservation process
+- Dynamic date-based reservation availability
+- Indoor and outdoor seating preferences
+- Customer contact information
+- Optional special requests
+- Reservation review and summary
+- Personalized booking confirmation
+- HTML5 and React form validation
+- API error handling and retry functionality
+- Accessible form controls and keyboard navigation
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Technologies Used
 
-### `npm test`
+- React
+- JavaScript
+- HTML5
+- CSS3
+- React Router
+- React Hooks
+- Jest
+- React Testing Library
+- Figma
+- Git and GitHub
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+## Installation and Setup
 
-### `npm run build`
+### Prerequisites
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+- Node.js
+- npm
+- Git
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+### Clone the repository
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+```bash
+git clone https://github.com/ochoananda/little-lemon-capstone.git
+cd little-lemon-capstone
+```
 
-### `npm run eject`
+### Install dependencies
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+```bash
+npm install
+```
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+### Start the application
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+```bash
+npm start
+```
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+Open http://localhost:3000 in your browser.
 
-## Learn More
+## Application Routes
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+| Route         | Description                       |
+| ------------- | --------------------------------- |
+| /             | Restaurant homepage               |
+| /reservations | Two-step reservation form         |
+| /confirmed    | Personalized booking confirmation |
 
-To learn React, check out the [React documentation](https://reactjs.org/).
+## Reservation Workflow
 
-### Code Splitting
+1. Select a reservation date.
+2. Choose an available time.
+3. Enter the number of guests.
+4. Select an occasion and seating preference.
+5. Continue to the contact information step.
+6. Enter customer details and optional special requests.
+7. Review reservation information.
+8. Submit the reservation.
+9. View the personalized confirmation page.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
+## Form Validation
 
-### Analyzing the Bundle Size
+The application implements HTML5 and React-based validation.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
+Validation includes:
 
-### Making a Progressive Web App
+- Required reservation fields
+- Prevention of past reservation dates
+- Available reservation time verification
+- Guest limits between 1 and 10
+- Required customer name
+- Email address validation
+- Phone number validation
+- Special request character limits
+- Disabled submission buttons for invalid information
+- Accessible inline error messages
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
+## Automated Testing
 
-### Advanced Configuration
+The application contains 42 passing automated tests across four test suites.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
+| Test Suite                 | Tests |
+| -------------------------- | ----: |
+| App.test.js                |     1 |
+| Main.test.js               |     2 |
+| BookingForm.test.js        |    34 |
+| BookingIntegration.test.js |     5 |
+| Total                      |    42 |
 
-### Deployment
+Tests cover component rendering, API availability, HTML5 validation, React validation, reservation navigation, form submission, API failures, retry functionality and confirmation page access.
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
+### Run tests
 
-### `npm run build` fails to minify
+```bash
+npm test -- --watchAll=false
+```
 
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+## Accessibility
+
+Accessibility features include:
+
+- Semantic HTML elements
+- Associated form labels and input IDs
+- ARIA labels and error descriptions
+- Accessible error messages
+- Keyboard focus indicators
+- Skip navigation link
+- Reduced motion support
+- Accessible seating selection controls
+- Focus management between reservation steps
+
+## Production Build
+
+Generate an optimized production build:
+
+```bash
+npm run build
+```
+
+Preview the production build locally:
+
+```bash
+npx serve -s build -l 3001
+```
+
+Open http://localhost:3001 in your browser.
+
+## Project Structure
+
+```text
+little-lemon-capstone/
+├── public/
+│   ├── assets/
+│   ├── api.js
+│   └── index.html
+├── src/
+│   ├── App.js
+│   ├── App.css
+│   ├── Main.js
+│   ├── Homepage.js
+│   ├── Header.js
+│   ├── Nav.js
+│   ├── Footer.js
+│   ├── BookingPage.js
+│   ├── BookingForm.js
+│   ├── ConfirmedBooking.js
+│   ├── bookingUtils.js
+│   ├── BookingForm.test.js
+│   ├── BookingIntegration.test.js
+│   ├── Main.test.js
+│   └── App.test.js
+├── package.json
+└── README.md
+```
+
+## Known Limitations
+
+This application uses the simulated booking API provided by Coursera. Reservations are not stored in a permanent database, and confirmation emails are not sent.
+
+Reservation information is maintained temporarily in React state and is cleared when the page is refreshed.
+
+Homepage image optimization is a potential future performance improvement.
+
+Online ordering and account authentication are outside the current project scope.
+
+## Author
+
+Fernanda Ochoa
+
+Meta Front-End Developer Professional Certificate
+
+## Acknowledgments
+
+Developed as part of the Meta Front-End Developer Capstone course on Coursera.
