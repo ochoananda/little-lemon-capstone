@@ -728,3 +728,513 @@ textarea:focus-visible {
     font-size: 16px;
   }
 }
+/* ========================================
+   FINAL RESERVATION EXPERIENCE
+======================================== */
+
+/* Booking card */
+
+.booking-card {
+  width: 100%;
+  max-width: 680px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 40px;
+}
+
+.booking-form {
+  display: flex;
+  flex-direction: column;
+  gap: 24px;
+}
+
+.booking-form h2 {
+  color: #495e57;
+  font-size: 40px;
+  margin: 0;
+  line-height: 1.1;
+}
+
+.booking-intro {
+  color: #555555;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* Reservation progress indicator */
+
+.booking-steps {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  list-style: none;
+  padding: 0 0 24px;
+  margin: 0;
+  gap: 16px;
+  border-bottom: 1px solid #edefee;
+}
+
+.booking-steps li {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: #666666;
+  font-weight: 600;
+  font-size: 14px;
+}
+
+.booking-steps li span {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 32px;
+  height: 32px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background-color: #edefee;
+  color: #666666;
+}
+
+.booking-steps li.active {
+  color: #495e57;
+  font-weight: 700;
+}
+
+.booking-steps li.active span,
+.booking-steps li.completed span {
+  background-color: #495e57;
+  color: #ffffff;
+}
+
+/* Form layout */
+
+.booking-form .form-group {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin: 0;
+}
+
+.booking-form label,
+.booking-form legend {
+  color: #333333;
+  font-weight: 700;
+  font-size: 16px;
+}
+
+.booking-form-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 20px;
+}
+
+.booking-form-row > * {
+  min-width: 0;
+}
+
+.booking-form input:not([type="radio"]),
+.booking-form select,
+.booking-form textarea {
+  width: 100%;
+  min-width: 0;
+  padding: 14px 16px;
+  border: 1px solid #b8bdbb;
+  border-radius: 8px;
+  background-color: #ffffff;
+  color: #333333;
+  font-family: inherit;
+  font-size: 16px;
+  box-sizing: border-box;
+}
+
+.booking-form input:not([type="radio"]),
+.booking-form select {
+  min-height: 50px;
+}
+
+.booking-form textarea {
+  resize: vertical;
+  min-height: 110px;
+  line-height: 1.5;
+}
+
+.booking-form input[aria-invalid="true"],
+.booking-form select[aria-invalid="true"] {
+  border-color: #b3261e;
+}
+
+.booking-form ::placeholder {
+  color: #666666;
+}
+
+.character-count {
+  font-size: 13px;
+  color: #666666;
+  text-align: right;
+}
+
+/* Seating preferences */
+
+.seating-fieldset {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+}
+
+.seating-fieldset legend {
+  margin-bottom: 12px;
+  padding: 0;
+}
+
+.seating-options {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.booking-form .seating-option {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 10px;
+  padding: 20px;
+  border: 2px solid #d5d5d5;
+  border-radius: 12px;
+  cursor: pointer;
+  background-color: #ffffff;
+  transition:
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+.booking-form .seating-option:hover {
+  border-color: #495e57;
+}
+
+.booking-form .seating-option.selected {
+  border-color: #495e57;
+  background-color: #eff4f1;
+}
+
+.booking-form .seating-option input[type="radio"] {
+  width: 20px;
+  height: 20px;
+  margin: 0;
+  accent-color: #495e57;
+  cursor: pointer;
+}
+
+.seating-title {
+  font-size: 18px;
+  font-weight: 800;
+  color: #495e57;
+}
+
+.seating-description {
+  font-size: 14px;
+  font-weight: 400;
+  color: #555555;
+  line-height: 1.4;
+}
+
+/* Reservation summary */
+
+.reservation-summary {
+  background-color: #edefee;
+  border-radius: 12px;
+  padding: 24px;
+  text-align: left;
+}
+
+.reservation-summary h2,
+.reservation-summary h3 {
+  color: #495e57;
+  font-size: 28px;
+  margin: 0 0 16px;
+  line-height: 1.2;
+}
+
+.reservation-summary dl {
+  margin: 0;
+}
+
+.reservation-summary dl > div {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 12px 0;
+  border-bottom: 1px solid #cdd3d0;
+}
+
+.reservation-summary dl > div:last-child {
+  border-bottom: 0;
+}
+
+.reservation-summary dt {
+  color: #495e57;
+  font-weight: 700;
+  flex-shrink: 0;
+}
+
+.reservation-summary dd {
+  color: #333333;
+  margin: 0;
+  text-align: right;
+  font-weight: 500;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Form buttons */
+
+.booking-form .primary-button,
+.booking-form .secondary-button {
+  width: 100%;
+  min-height: 52px;
+  box-sizing: border-box;
+  font-family: inherit;
+  font-size: 16px;
+  text-align: center;
+}
+
+.secondary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  padding: 14px 24px;
+  border: 2px solid #495e57;
+  border-radius: 12px;
+  background-color: transparent;
+  color: #495e57;
+  font-family: inherit;
+  font-weight: 700;
+  font-size: 16px;
+  text-decoration: none;
+  cursor: pointer;
+  box-sizing: border-box;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+.secondary-button:hover {
+  background-color: #495e57;
+  color: #ffffff;
+}
+
+.booking-form .primary-button:disabled {
+  background-color: #d5d5d5;
+  color: #555555;
+  cursor: not-allowed;
+  opacity: 1;
+}
+
+.booking-form .form-hint {
+  color: #555555;
+  font-size: 14px;
+  text-align: center;
+  margin: -12px 0 0;
+  line-height: 1.5;
+}
+
+/* API submission errors */
+
+.submission-error {
+  padding: 16px;
+  border: 1px solid #b3261e;
+  border-radius: 8px;
+  background-color: #fff1f0;
+  color: #b3261e;
+  font-size: 15px;
+  line-height: 1.5;
+  margin: 0;
+}
+
+/* ========================================
+   PERSONALIZED CONFIRMATION PAGE
+======================================== */
+
+#confirmation {
+  background-color: #edefee;
+  padding: 64px 0;
+}
+
+.confirmation-card {
+  max-width: 640px;
+  box-sizing: border-box;
+  margin: 0 auto;
+  padding: 48px 40px;
+  background-color: #ffffff;
+  border-radius: 16px;
+  text-align: center;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+}
+
+.confirmation-icon {
+  width: 80px;
+  height: 80px;
+  background-color: #495e57;
+  color: #ffffff;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 40px;
+  margin: 0 auto 24px;
+}
+
+.confirmation-eyebrow {
+  display: block;
+  color: #495e57;
+  font-size: 12px;
+  letter-spacing: 2px;
+  font-weight: 800;
+  margin-bottom: 12px;
+}
+
+.confirmation-card h1 {
+  color: #495e57;
+  font-size: 56px;
+  line-height: 1;
+  margin: 0 0 20px;
+}
+
+.confirmation-card p {
+  font-size: 17px;
+  line-height: 1.6;
+  color: #555555;
+}
+
+.confirmation-summary {
+  margin: 32px 0;
+}
+
+.confirmation-location {
+  padding: 0 0 24px;
+}
+
+.confirmation-location h3 {
+  color: #495e57;
+  font-size: 28px;
+  margin: 0 0 8px;
+}
+
+.confirmation-location p {
+  margin: 6px 0;
+  font-size: 15px;
+}
+
+.confirmation-actions {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.confirmation-actions .primary-button,
+.confirmation-actions .secondary-button {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  min-height: 52px;
+  width: 100%;
+  box-sizing: border-box;
+  margin: 0;
+  text-decoration: none;
+}
+
+/* ========================================
+   FINAL MOBILE RESPONSIVENESS
+======================================== */
+
+@media (max-width: 768px) {
+  .booking-card {
+    padding: 24px 20px;
+  }
+
+  .booking-form {
+    gap: 20px;
+  }
+
+  .booking-form h2 {
+    font-size: 34px;
+  }
+
+  .booking-form-row {
+    gap: 12px;
+  }
+
+  .booking-steps {
+    gap: 8px;
+    padding-bottom: 20px;
+  }
+
+  .booking-steps li {
+    font-size: 13px;
+    gap: 6px;
+  }
+
+  .booking-steps li span {
+    width: 28px;
+    height: 28px;
+  }
+
+  .seating-options {
+    gap: 10px;
+  }
+
+  .booking-form .seating-option {
+    padding: 14px;
+  }
+
+  .seating-description {
+    font-size: 13px;
+  }
+
+  .reservation-summary {
+    padding: 20px;
+  }
+
+  #confirmation {
+    padding: 32px 0;
+  }
+
+  .confirmation-card {
+    padding: 32px 20px;
+  }
+
+  .confirmation-card h1 {
+    font-size: 42px;
+  }
+
+  .confirmation-icon {
+    width: 64px;
+    height: 64px;
+    font-size: 32px;
+  }
+
+  .confirmation-summary {
+    margin: 24px 0;
+  }
+
+  .confirmation-card p {
+    font-size: 16px;
+  }
+}
+
+@media (max-width: 360px) {
+  .booking-form-row,
+  .seating-options {
+    grid-template-columns: 1fr;
+  }
+
+  .reservation-summary dl > div {
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .reservation-summary dd {
+    text-align: left;
+  }
+}
